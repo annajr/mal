@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kleines Einmaleins</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Mathe spielerisch üben</p>
+      <h1>Kleines Einmaleins Trainer</h1>
+      <p class="intro">
+        Wähle eine Reihe und eine Übungsart. Jede Aufgabe wird neu gemischt, damit das
+        Üben abwechslungsreich bleibt.
+      </p>
+    </section>
+
+    <section class="controls card">
+      <div class="field">
+        <label for="times-table">Reihe</label>
+        <select id="times-table"></select>
+      </div>
+
+      <div class="field">
+        <label for="mode-select">Übungsart</label>
+        <select id="mode-select">
+          <option value="multiply">Normal</option>
+          <option value="divide">Geteilt</option>
+          <option value="missing">Mit Platzhalter</option>
+          <option value="challenge">Challenge</option>
+          <option value="dynamic">Dynamisch</option>
+        </select>
+      </div>
+
+      <button id="next-task" class="secondary-button" type="button">Neue Aufgabe</button>
+    </section>
+
+    <section class="card task-card" aria-live="polite">
+      <div id="start-panel" class="start-panel">
+        <p class="task-label">Bereit für die nächste Runde?</p>
+        <button id="start-round" class="primary-button" type="button">Los geht's</button>
+      </div>
+      <div id="round-panel" class="hidden">
+        <div class="status-bar">
+          <p id="progress" class="status-pill">Freies Üben</p>
+          <p id="timer" class="status-pill">Zeit: 00:00</p>
+          <p id="mistakes" class="status-pill">Fehler: 0</p>
+        </div>
+        <p class="task-label">Deine Aufgabe</p>
+        <form id="answer-form" class="answer-form">
+          <div id="task" class="task">
+            <span id="task-before"></span>
+            <input id="answer" name="answer" class="task-input" type="number" inputmode="numeric" autocomplete="off" required>
+            <span id="task-after"></span>
+          </div>
+
+          <label for="answer" class="sr-only">Antwort eingeben</label>
+          <button class="primary-button" type="submit">Prüfen</button>
+        </form>
+
+        <p id="feedback" class="feedback"></p>
+      </div>
+    </section>
+
+    <section id="success-screen" class="card success-screen hidden" aria-live="polite">
+      <div class="cat-hero" aria-hidden="true">
+        <div class="cat">
+          <div class="cat-ear left-ear"></div>
+          <div class="cat-ear right-ear"></div>
+          <div class="cat-stripes"></div>
+          <div class="cat-face">
+            <span class="cat-eye"></span>
+            <span class="cat-eye"></span>
+            <span class="cat-nose"></span>
+          </div>
+          <div class="cat-body"></div>
+        </div>
+        <div class="sparkle sparkle-one"></div>
+        <div class="sparkle sparkle-two"></div>
+        <div class="sparkle sparkle-three"></div>
+      </div>
+      <h2>Super gemacht!</h2>
+      <p id="success-summary" class="success-summary"></p>
+      <div id="round-report" class="round-report"></div>
+      <button id="restart-challenge" class="primary-button" type="button">Noch einmal spielen</button>
+    </section>
+
+    <section class="card leaderboard">
+      <h2 id="leaderboard-title">Bestenliste</h2>
+      <p class="leaderboard-intro">Die schnellsten Challenge-Runden werden direkt im Browser gespeichert.</p>
+      <ol id="leaderboard-list" class="leaderboard-list"></ol>
+    </section>
+
+    <section class="card overview">
+      <h2>So funktioniert es</h2>
+      <ul>
+        <li><strong>Normal:</strong> 10 klassische Malaufgaben wie `4 · 3 = _`</li>
+        <li><strong>Geteilt:</strong> 10 passende Geteilt-Aufgaben wie `12 : 4 = _`</li>
+        <li><strong>Mit Platzhalter:</strong> 10 Aufgaben, bei denen eine Zahl fehlt, z. B. `4 · _ = 20`</li>
+        <li><strong>Challenge:</strong> alle 30 Aufgaben einer Reihe genau einmal</li>
+        <li><strong>Dynamisch:</strong> 30 Aufgaben aus früheren Fehlern und langsamen Rechnungen</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
